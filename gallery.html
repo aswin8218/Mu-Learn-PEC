@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - µLearn PEC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { /* All styles are the same as index.html */ }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background-color: #0a0f1f; color: #e5e7eb; }
+        /* Add new styles for gallery tabs and grid */
+        .gallery-tab { background-color: #111827; padding: 0.5rem 1.5rem; border-radius: 99px; cursor: pointer; transition: all 0.3s; }
+        .gallery-tab.active, .gallery-tab:hover { background-color: #00A9E7; color: white; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+        .gallery-item { border-radius: 1rem; overflow: hidden; transition: transform 0.3s; }
+        .gallery-item:hover { transform: scale(1.05); }
+        .gallery-pane { display: none; }
+        .gallery-pane.active { display: block; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container mx-auto px-6 flex justify-between items-center h-20">
+            <a href="index.html" class="text-2xl font-bold" style="background: linear-gradient(90deg, #00A9E7, #8E44AD);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">µLearn PEC</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html#about">About</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="events.html">Events</a>
+                <a href="index.html#team">Team</a>
+                <a href="index.html#leaderboard">Leaderboard</a>
+                <a href="index.html#join" class="ml-4 font-bold py-2 px-5 rounded-full" style="background: linear-gradient(90deg, #00A9E7, #8E44AD);">Join Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-24">
+        <h1 class="text-5xl font-bold text-center mb-4" style="background: linear-gradient(90deg, #00A9E7, #8E44AD);-webkit-background-clip: text;-webkit-text-fill-color: transparent;">Event Gallery</h1>
+        <p class="text-center text-gray-400 max-w-2xl mx-auto mb-12">A glimpse into the moments we've shared and the knowledge we've gained.</p>
+        
+        <div id="gallery-tabs" class="flex justify-center space-x-4 mb-12">
+            <button class="gallery-tab active" data-year="2025">2025</button>
+            <button class="gallery-tab" data-year="2024">2024</button>
+            <button class="gallery-tab" data-year="2023">2023</button>
+        </div>
+
+        <div id="gallery-content">
+            <div id="gallery-2025" class="gallery-pane active">
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="https://placehold.co/600x400/00A9E7/FFFFFF?text=Event+1" alt="Event Image"></div>
+                    <div class="gallery-item"><img src="https://placehold.co/600x400/8E44AD/FFFFFF?text=Event+2" alt="Event Image"></div>
+                    <div class="gallery-item"><img src="https://placehold.co/600x400/00A9E7/FFFFFF?text=Event+3" alt="Event Image"></div>
+                    <div class="gallery-item"><img src="https://placehold.co/600x400/8E44AD/FFFFFF?text=Event+4" alt="Event Image"></div>
+                </div>
+            </div>
+            <div id="gallery-2024" class="gallery-pane">
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="https://placehold.co/600x400/00A9E7/FFFFFF?text=Old+Event" alt="Event Image"></div>
+                </div>
+            </div>
+             <div id="gallery-2023" class="gallery-pane">
+                <p class="text-center text-gray-500">No events recorded for this year.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.gallery-tab');
+            const panes = document.querySelectorAll('.gallery-pane');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Deactivate all
+                    tabs.forEach(t => t.classList.remove('active'));
+                    panes.forEach(p => p.classList.remove('active'));
+                    
+                    // Activate clicked
+                    tab.classList.add('active');
+                    const year = tab.dataset.year;
+                    document.getElementById(`gallery-${year}`).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
